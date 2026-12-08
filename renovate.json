@@ -24,6 +24,16 @@
   "customManagers": [
     {
       "customType": "regex",
+      "managerFilePatterns": ["/^rust-toolchain\\.toml$/"],
+      "matchStrings": [
+        "channel\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "rust-lang/rust",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["/^deps/cargo-tools\\.ini$/"],
       "matchStrings": [
         ";\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+?)(?:\\s+depName=(?<depName>[A-Za-z0-9-]+?))?\\s*\\r?\\n(?<packageName>[^=\\s]+?)\\s*=\\s*(?<currentValue>\\d+(?:\\.\\d+)*)"
@@ -80,6 +90,14 @@
     "managerFilePatterns": ["/\\.msbuildproj$/"]
   },
   "packageRules": [
+    {
+      "matchPackageNames": ["rust-lang/rust"],
+      "groupName": "Rust toolchain"
+    },
+    {
+      "matchPackageNames": ["ziglang/zig"],
+      "groupName": "Zig toolchain"
+    },
     {
       "matchManagers": ["nuget"],
       "lockFileMaintenance": {
