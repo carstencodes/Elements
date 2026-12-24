@@ -10,33 +10,7 @@
     "ghcr.io/devcontainers-extra/features/mise:1": {
           // renovate: datasource=github-releases depName=jdx/mise
           "version": "2026.12.16"
-    },
-    "ghcr.io/devcontainers/features/dotnet:2": {
-          // renovate: datasource=dotnet-version depName=dotnet-sdk
-          "version": "10.0",
-          "installSdk": true,
-          "installRuntime": true,
-          "installAspNet": true
-        },
-    "ghcr.io/devcontainers/features/rust:1": {
-          // renovate: datasource=github-releases depName=rust-lang/rust
-          "version": "1.100.1",
-          "components": [
-            "rust-analyzer",
-            "rust-src",
-            "rustfmt",
-            "clippy"
-          ],
-          "targets": [
-            "x86_64-unknown-linux-gnu"
-          ]
-        },
-    "ghcr.io/devcontainers-extra/features/zig:1": {
-          // renovate: datasource=forgejo-tags depName=ziglang/zig registryUrl=https://codeberg.org
-          "version": "0.17.1"
-        },
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {
-        }
+    }
   }
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.

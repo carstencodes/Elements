@@ -12,46 +12,10 @@
         },
     "ghcr.io/devcontainers/features/git-lfs:1": {
     },
-    "ghcr.io/devcontainers/features/dotnet:2": {
-          // renovate: datasource=dotnet-version depName=dotnet-sdk
-          "version": "10.0",
-          "installSdk": true,
-          "installRuntime": true,
-          "installAspNet": true
-        },
-    "ghcr.io/devcontainers/features/rust:1": {
-          // renovate: datasource=github-releases depName=rust-lang/rust
-          "version": "1.100.1",
-          "components": [
-            "rust-analyzer",
-            "rust-src",
-            "rustfmt",
-            "clippy"
-          ],
-          "targets": [
-            "aarch64-unknown-linux-gnu",
-            "x86_64-unknown-linux-gnu",
-            "aarch64-apple-darwin",
-            "x86_64-apple-darwin"
-          ]
-        },
-    "ghcr.io/lee-orr/rusty-dev-containers/cargo-audit:0": {
-          // renovate: datasource=crate depName=cargo-audit
-          "version": "0.23.0"
-        },
-    "ghcr.io/lee-orr/rusty-dev-containers/cargo-binstall:0": {},
-    "ghcr.io/lee-orr/rusty-dev-containers/cargo-nextest:0": {},
-    "ghcr.io/nikiforovall/devcontainer-features/dotnet-csharpier:2": {
-          // renovate: datasource=nuget depName=CSharpier
-          "version": "1.4.2"
-        },
-    "ghcr.io/devcontainers-extra/features/zig:1": {
-          // renovate: datasource=forgejo-tags depName=ziglang/zig registryUrl=https://codeberg.org
-          "version": "0.17.1"
-        },
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-          "moby": false
-        }
+    "ghcr.io/devcontainers-extra/features/mise:1": {
+          // renovate: datasource=github-releases depName=jdx/mise
+          "version": "2026.12.16"
+    }
   },
   "containerEnv": {
     "CARGO_HOME": "/home/vscode/.cargo/"
