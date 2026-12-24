@@ -80,14 +80,6 @@
   },
   "packageRules": [
     {
-      "matchPackageNames": ["rust-lang/rust"],
-      "groupName": "Rust toolchain"
-    },
-    {
-      "matchPackageNames": ["ziglang/zig"],
-      "groupName": "Zig toolchain"
-    },
-    {
       "matchManagers": ["nuget"],
       "lockFileMaintenance": {
         "enabled": true
