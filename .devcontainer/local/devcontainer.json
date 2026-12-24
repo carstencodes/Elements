@@ -34,5 +34,5 @@
   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
   // "remoteUser": "root"
 
-  "postCreateCommand": "cat >> /home/vscode/.bashrc <<'EOF'\n\n# Cargo/Rust homes (override container defaults)\nexport CARGO_HOME=\"$HOME/.cargo\"\ncase \":$PATH:\" in\n  *\":$CARGO_HOME/bin:\"*) ;; \n  *) export PATH=\"$CARGO_HOME/bin:$PATH\" ;; \nesac\nEOF && dotnet tool restore && dotnet run $(pwd)/deps/CargoTools.cs $(pwd)/deps/cargo-tools.ini"
+  "postCreateCommand": "cat >> /home/vscode/.bashrc <<'EOF'\n\n# Cargo/Rust homes (override container defaults)\nexport CARGO_HOME=\"$HOME/.cargo\"\ncase \":$PATH:\" in\n  *\":$CARGO_HOME/bin:\"*) ;; \n  *) export PATH=\"$CARGO_HOME/bin:$PATH\" ;; \nesac\nEOF && dotnet tool restore"
 }
