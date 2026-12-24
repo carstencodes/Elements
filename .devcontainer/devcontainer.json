@@ -7,6 +7,10 @@
   "features": {
     "ghcr.io/devcontainers/features/git-lfs:1": {
     },
+    "ghcr.io/devcontainers-extra/features/mise:1": {
+          // renovate: datasource=github-releases depName=jdx/mise
+          "version": "2026.12.16"
+    },
     "ghcr.io/devcontainers/features/dotnet:2": {
           // renovate: datasource=dotnet-version depName=dotnet-sdk
           "version": "10.0",
