@@ -91,9 +91,7 @@
       "matchDatasources": ["dotnet-version"],
       "matchPackageNames": ["dotnet-sdk"],
       "matchFileNames": [
-        "**/global.json",
-        ".devcontainer/devcontainer.json",
-        ".devcontainer/local/devcontainer.json"
+        "**/global.json"
       ],
       "allowedVersions": "/^([1-9]?[0-9]*[02468]{1})\\.(0)\\.(0|100)$/",
       "enabled": true,
