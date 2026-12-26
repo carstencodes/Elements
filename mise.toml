@@ -15,3 +15,67 @@ uv = "0.14.0"
 
 [hooks]
 postinstall = "rustup toolchain install nightly --profile minimal --component rust-docs"
+
+[task_templates.rust]
+vars = { rust_platforms = "x86_64-unknown-linux-gnu|aarch64-unknown-linux-gnu|x86_64-apple-darwin|aarch64-apple-darwin" }
+
+[tasks."restore"]
+depends = ["restore:*"]
+
+[tasks."restore:dotnet"]
+run = "dotnet restore"
+
+[tasks."restore:rust"]
+run = '''{% set targets = vars.rust_platforms | split(pat="|") %}{% for target in targets %} cargo fetch --target {{target}};{% endfor %}'''
+extends = "rust"
+
+[tasks."build"]
+depends = ["build:*"]
+
+[tasks."build:rust"]
+usage = '''
+arg "<config>" default="debug" { choices "debug" "release" }
+'''
+run = '''rustc --version;{% set targets = vars.rust_platforms | split(pat="|") %}{% for target in targets %} cargo build {% if usage.config == "release" %}--release{% endif %} --target {{ target }};{% endfor %}'''
+depends = ["restore:rust"]
+extends = "rust"
+
+[tasks."build:dotnet"]
+usage = '''
+arg "<config>" default="debug" { choices "debug" "release" }
+'''
+run = "dotnet build --no-restore -c {{ usage.config | capitalize }}"
+depends = ["build:rust", "restore"]
+
+[tasks."test"]
+depends = ["test:*"]
+
+[tasks."test:dotnet"]
+run = "echo 0"
+
+[tasks."test:rust"]
+run = "echo 0"
+
+[tasks."pack"]
+depends = ["pack:*"]
+
+[tasks."pack:dotnet"]
+run = "echo 0"
+
+[tasks."pack:rust"]
+run = "echo 0"
+
+[tasks."rebuild"]
+depends = [ "clean", "build" ]
+
+[tasks."clean"]
+depends = ["clean:*"]
+
+[tasks."clean:dotnet"]
+run = "dotnet clean"
+
+[tasks."clean:rust"]
+run = "cargo clean"
+
+[tasks."ci"]
+depends = ["restore", "build", "test", "pack"]
