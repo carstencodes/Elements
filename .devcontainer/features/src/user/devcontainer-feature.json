@@ -8,9 +8,9 @@
         "username": {
             "type": "string",
             "proposals": [
-              "developer"
+              "vscode"
             ],
-            "default": "developer",
+            "default": "vscode",
             "description": "Set the username for the user to be created in the container."
         },
         "uid": {
