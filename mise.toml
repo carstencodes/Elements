@@ -2,16 +2,7 @@
 idiomatic_version_file_enable_tools = ["dotnet", "python", "rust", "zig"]
 
 [bootstrap.packages]
-"apt:rustup" = "latest"
-"apk:rustup" = "latest"
-"aur:rustup" = "latest"
-"brew:rustup" = "latest"
-"nix:rustup" = "latest"
-"choco:rustup" = "latest"
-"dnf:rustup" = "latest"
-"scoop:rustup" = "latest"
-"winget:rustup" = "latest"
-"zypper:rustup" = "latest"
+rustup = "latest"
 
 [tools]
 "cargo:cargo-cyclonedx" = "0.5.10"
