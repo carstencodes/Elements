@@ -11,7 +11,10 @@
           // renovate: datasource=github-releases depName=jdx/mise
           "version": "2026.12.16"
     }
-  }
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer/mise.toml,target=/home/vscode/.config/mise/mise.toml,type=bind"
+  ]
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
