@@ -24,6 +24,10 @@ depends = ["restore:*"]
 
 [tasks."restore:dotnet"]
 run = "dotnet restore"
+depends = ["restore:dotnet-tools"]
+
+[tasks."restore:dotnet-tools"]
+run = "dotnet tool restore"
 
 [tasks."restore:rust"]
 run = '''{% set targets = vars.rust_platforms | split(pat="|") %}{% for target in targets %} cargo fetch --target {{target}};{% endfor %}'''
