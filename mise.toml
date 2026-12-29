@@ -36,7 +36,7 @@ depends = ["build:*"]
 usage = '''
 arg "<config>" default="debug" { choices "debug" "release" }
 '''
-run = '''rustc --version;{% set targets = vars.rust_platforms | split(pat="|") %}{% for target in targets %} cargo build {% if usage.config == "release" %}--release{% endif %} --target {{ target }};{% endfor %}'''
+run = '''rustc --version;{% set targets = vars.rust_platforms | split(pat="|") %}{% for target in targets %} cargo zigbuild {% if usage.config == "release" %}--release{% endif %} --target {{ target }};{% endfor %}'''
 depends = ["restore:rust"]
 extends = "rust"
 
