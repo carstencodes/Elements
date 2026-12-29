@@ -56,7 +56,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^\\.zigversion$/"],
+      "managerFilePatterns": ["/^\\.zig-version$/"],
       "matchStrings": ["(?<currentValue>\\d+\\.\\d+\\.\\d+)"] ,
       "datasourceTemplate": "forgejo-tags",
       "depNameTemplate": "ziglang/zig",
